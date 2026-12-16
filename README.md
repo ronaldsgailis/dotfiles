@@ -1,13 +1,15 @@
-These are my dotfiles, nothing too fancy.
-## Install git, curl and vim
-Make sure you have git, curl and vim, if not, then on Ubuntu or Debian run:
-`apt-get install git git-core curl vim`
+# Dotfiles
 
-## Clone repository
-`git clone https://github.com/ronaldsgailis/dotfiles.git ~/.dotfiles`
+These are my dotfiles, managed with [Dotbot](https://github.com/anishathalye/dotbot).
 
-## Install with dotbot
-```
+## Installation
+
+```bash
+git clone https://github.com/ronaldsgailis/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 ./install
 ```
+
+## Local Overrides
+
+- **Git**: Custom / machine-specific settings can be added in `~/.gitconfig.local`.
