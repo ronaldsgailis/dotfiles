@@ -51,14 +51,9 @@
 	template = ~/.stCommitMsg
 [pull]
 	rebase = false
-[submodule "phalcon-srv"]
-	update = none
-[submodule "phalcon-sqlsrv"]
-	update = none
 [includeIf "gitdir:~/projects/personal/"]
 	path = ~/.personal.gitconfig
-[mergetool "sourcetree"]
-	cmd = /Applications/Sourcetree-Beta.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
-	trustExitCode = true
 [http]
 	sslBackend = openssl
+[include]
+	path = ~/.gitconfig.local
