@@ -41,6 +41,13 @@ source $HOME/.zshenv
 
 # add scripts to the path
 #[[ -d "$HOME/.scripts" ]] && export PATH=$HOME/.scripts:$PATH
+export PATH=~/.composer/vendor/bin:~/.npm-global/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/opt/homebrew/opt/make/libexec/gnubin:/usr/local/git/bin::/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+export COLIMA_VM="default"
+export COLIMA_VM_SOCKET="${HOME}/.colima/${COLIMA_VM}/docker.sock"
+export DOCKER_HOST="unix://${COLIMA_VM_SOCKET}"
+
+# add scripts to the path
+[[ -d "$HOME/.scripts" ]] && export PATH=$HOME/.scripts:$PATH
 
 
 # Load Angular CLI autocompletion.
