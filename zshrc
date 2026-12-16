@@ -1,3 +1,7 @@
+#if [[ $TERMINAL_EMULATOR == JetBrains-JediTerm ]]; then
+#    return 0
+#fi
+
 # Path to your oh-my-zsh configuration.
 ZSH=$HOME/.oh-my-zsh
 
@@ -28,18 +32,23 @@ plugins=(git zsh-lsd)
 
 source $ZSH/oh-my-zsh.sh
 source $HOME/.functions
-
+source $HOME/.zshenv
 # Customize to your needs...
-export PATH=~/.composer/vendor/bin:~/.npm-global/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/opt/homebrew/opt/make/libexec/gnubin:/usr/local/git/bin::/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
-export COLIMA_VM="default"
-export COLIMA_VM_SOCKET="${HOME}/.colima/${COLIMA_VM}/docker.sock"
-export DOCKER_HOST="unix://${COLIMA_VM_SOCKET}"
+#export PATH=~/.composer/vendor/bin:~/.npm-global/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/opt/homebrew/opt/make/libexec/gnubin:/usr/local/git/bin::/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+#export COLIMA_VM="default"
+#export COLIMA_VM_SOCKET="${HOME}/.colima/${COLIMA_VM}/docker.sock"
+#export DOCKER_HOST="unix://${COLIMA_VM_SOCKET}"
 
 # add scripts to the path
-[[ -d "$HOME/.scripts" ]] && export PATH=$HOME/.scripts:$PATH
+#[[ -d "$HOME/.scripts" ]] && export PATH=$HOME/.scripts:$PATH
 
 
 # Load Angular CLI autocompletion.
 source <(ng completion script)
 source <(docker completion zsh)
 #eval "$(symfony-autocomplete)"
+#export PATH="/opt/homebrew/opt/gradle@8/bin:$PATH"
+#export PATH="$HOME/.local/bin:$PATH"
+
+[[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path zsh)"
+[[ "$TERM_PROGRAM" == "vscode" ]] && . "$(code --locate-shell-integration-path zsh)"

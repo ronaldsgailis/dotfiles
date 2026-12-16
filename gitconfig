@@ -26,7 +26,7 @@
 [core]
 	autocrlf = input
 	editor = /usr/bin/vim
-	excludesfile = /Users/ronaldsgailis/.gitignore_global
+	excludesfile = ~/.gitignore_global
 [alias]
 	lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
 	f = "!git ls-files | grep -i"
@@ -45,10 +45,20 @@
 [difftool "sourcetree"]
 	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
 	path = 
-[mergetool "sourcetree"]
-	cmd = /Applications/SourceTree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
-	trustExitCode = true
 [push]
 	default = current
+[commit]
+	template = ~/.stCommitMsg
 [pull]
 	rebase = false
+[submodule "phalcon-srv"]
+	update = none
+[submodule "phalcon-sqlsrv"]
+	update = none
+[includeIf "gitdir:~/projects/personal/"]
+	path = ~/.personal.gitconfig
+[mergetool "sourcetree"]
+	cmd = /Applications/Sourcetree-Beta.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
+	trustExitCode = true
+[http]
+	sslBackend = openssl

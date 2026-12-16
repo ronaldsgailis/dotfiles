@@ -42,14 +42,6 @@ if has("gui_running")
   " GUI is running or is about to start.
   set lines=999 columns=999     " Maximize gvim window.
   set guifont=Menlo:h14         " increase font size for gui
-else
-  " This is console Vim.
-  if exists("+lines")
-    set lines=50
-  endif
-  if exists("+columns")
-    set columns=100
-  endif
 endif
 " Highlighting {{{
 if &t_Co >= 256 || has("gui_running")
