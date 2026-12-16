@@ -2,6 +2,12 @@ These are my dotfiles, nothing too fancy.
 ## Install git, curl and vim
 Make sure you have git, curl and vim, if not, then on Ubuntu or Debian run:
 `apt-get install git git-core curl vim`
+
+
+## Clone repository
+`git clone https://github.com/ronaldsgailis/dotfiles.git ~/.dotfiles`
+
+## Install with dotbot
 	
 ## Install oh-my-zsh
 `git clone git://github.com/robbyrussell/oh-my-zsh.git ~/.oh-my-zsh`
@@ -27,13 +33,13 @@ iTerm2 > Preferences > Profiles > Text > Non-ASCII-Font > Change Font
 	
 ## Clone dotfiles
 ```
-git clone git://github.com/ronaldsgailis/dotfiles.git ~/.dotfiles
-cd ~/.dotfiles && rake install
+cd ~/.dotfiles
+./install
 ```
+
 	
 ## Setup MAC defaults
 `./osx`
-
 
 ## Install symfony autocomplete
 `composer global require bamarni/symfony-console-autocomplete`
